@@ -31,19 +31,40 @@ function shell(navItems, activeHash, body) {
   const u = Session.user;
   return `
   <div class="topbar">
-    <div class="brand">PARTS-<span>customer</span>　部品受発注システム</div>
+    <button class="nav-toggle" onclick="toggleNav()" aria-label="メニュー">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="brand">PARTS-<span>customer</span></div>
     <div class="userbox">
       <span>${esc(u.name)}（${u.role === "admin" ? "自社" : esc(DB.customer(u.customerId)?.name || "")}）</span>
       <button class="btn btn-sm" onclick="Session.logout()">ログアウト</button>
     </div>
   </div>
   <div class="layout">
-    <nav class="sidenav">${navItems.map(n => n.sec
+    <nav class="sidenav" id="sidenav">${navItems.map(n => n.sec
       ? `<div class="navsec">${n.sec}</div>`
-      : `<a href="${n.hash}" class="${activeHash.startsWith(n.hash) ? "active" : ""}">${n.label}</a>`).join("")}
+      : `<a href="${n.hash}" class="${activeHash.startsWith(n.hash) ? "active" : ""}" onclick="closeNav()">${n.label}</a>`).join("")}
     </nav>
     <main class="content">${body}</main>
   </div>`;
+}
+/* テーブルをモバイル横スクロール対応ラッパーで包む（route後に一括適用） */
+function wrapTables() {
+  document.querySelectorAll("table.tbl").forEach(t => {
+    if (t.parentElement.classList.contains("tbl-wrap")) return;
+    const w = document.createElement("div");
+    w.className = "tbl-wrap";
+    t.parentNode.insertBefore(w, t);
+    w.appendChild(t);
+  });
+}
+function toggleNav() {
+  const nav = document.getElementById("sidenav");
+  if (nav) nav.classList.toggle("open");
+}
+function closeNav() {
+  const nav = document.getElementById("sidenav");
+  if (nav) nav.classList.remove("open");
 }
 
 const ADMIN_NAV = [
@@ -670,6 +691,7 @@ function route() {
   if (path === "#/a/analytics") return viewAnalytics();
   return viewDashboard();
 }
-window.addEventListener("hashchange", route);
+window.addEventListener("hashchange", () => { route(); wrapTables(); });
 DB.load();
 route();
+wrapTables();

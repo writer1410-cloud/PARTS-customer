@@ -182,3 +182,93 @@ table.tbl tr.clickable:hover { background: var(--accent-light); cursor: pointer;
 .mt { margin-top: 14px; } .mb { margin-bottom: 14px; }
 .right { text-align: right; } .center { text-align: center; }
 .flex-between { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+
+/* ============ モバイル対応 ============ */
+
+/* ---- ハンバーガーメニュー（スマホ用） ---- */
+.nav-toggle {
+  display: none; background: none; border: none; padding: 8px;
+  flex-direction: column; gap: 5px; cursor: pointer;
+}
+.nav-toggle span {
+  display: block; width: 22px; height: 2px; background: var(--ink);
+}
+
+@media (max-width: 768px) {
+  /* トップバー */
+  .topbar { padding: 0 14px; height: 50px; position: sticky; top: 0; z-index: 100; }
+  .topbar .brand { font-size: 14px; }
+  .topbar .userbox { gap: 10px; font-size: 12px; }
+  .topbar .userbox > span { display: none; } /* 名前は省略 */
+  .nav-toggle { display: flex; }
+
+  /* サイドナビ → ドロワー */
+  .layout { flex-direction: column; }
+  .sidenav {
+    width: 100%; border-right: none; border-bottom: 1px solid var(--line);
+    padding: 0; display: none; position: fixed; top: 50px; left: 0; right: 0;
+    background: var(--bg-sub); z-index: 99; box-shadow: 0 4px 12px rgba(0,0,0,.12);
+  }
+  .sidenav.open { display: block; }
+  .sidenav a { padding: 13px 20px; font-size: 15px; border-left: none; border-bottom: 1px solid var(--line); }
+  .sidenav a.active { border-left: none; border-bottom: 1px solid var(--line); background: var(--accent-light); }
+  .sidenav .navsec { padding: 10px 20px 4px; }
+
+  /* メインコンテンツ */
+  main.content { padding: 14px 12px; }
+
+  h1.page-title { font-size: 15px; margin-bottom: 14px; }
+  h2.sec-title { font-size: 13px; }
+
+  /* カード：縦並び2列 */
+  .cards { gap: 10px; }
+  .card { min-width: calc(50% - 5px); flex: none; padding: 10px 12px; }
+  .card .num { font-size: 24px; }
+  .card .lbl { font-size: 11.5px; }
+
+  /* フォーム：1列に */
+  .frow { flex-direction: column; gap: 10px; }
+  .frow > div, .frow > div.w2 { flex: none; min-width: 0; }
+  input[type=text], input[type=number], input[type=date], input[type=password], select, textarea {
+    font-size: 16px; /* iOS zoom 防止 */ padding: 9px 10px;
+  }
+
+  /* テーブル：横スクロール */
+  .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table.tbl { font-size: 12px; min-width: 560px; }
+  table.tbl th, table.tbl td { padding: 6px 7px; white-space: nowrap; }
+
+  /* 進捗ステップ：折り返し */
+  .steps { flex-wrap: wrap; }
+  .steps .step { flex: none; min-width: calc(50% - 1px); font-size: 11px; padding: 7px 4px; border-left: 1px solid var(--line); }
+
+  /* パネル */
+  .panel { padding: 12px 10px; }
+
+  /* ボタン */
+  .btn { padding: 9px 14px; font-size: 13px; }
+  .btn-primary { padding: 10px 16px; }
+
+  /* ログイン */
+  .login-box { width: calc(100vw - 32px); padding: 24px 18px; }
+
+  /* 帳票：横スクロール */
+  .doc-sheet { padding: 18px 14px; overflow-x: auto; }
+  .doc-toolbar { gap: 8px; }
+  .doc-toolbar .btn { font-size: 12px; padding: 7px 10px; }
+
+  /* 分析バー */
+  .bar-row .bl { width: 120px; font-size: 11.5px; }
+  .bar-row .bar { max-width: 180px; }
+
+  /* flex-between 縦積み */
+  .flex-between { flex-direction: column; align-items: flex-start; }
+
+  /* 帳票ヘッダ */
+  .doc-sheet .doc-head { flex-direction: column; gap: 10px; }
+}
+
+@media (max-width: 400px) {
+  .card { min-width: 100%; }
+  .topbar .brand { font-size: 12.5px; }
+}
